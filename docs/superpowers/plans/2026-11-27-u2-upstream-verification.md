@@ -96,6 +96,27 @@ The patch changes the app's own queue, so the app is tested, not only the headle
 
 Evidence for the PR: the scenario list with the result of each.
 
+> **Done 28/11/2026, with a headless browser (Playwright 1.58 + Chrome), not by hand.** Two self-host images
+> built with `selfhost.Dockerfile`: `budgero-u2-bench:v1.23` from `b66d107a` (U2 rebased) and
+> `budgero-base-bench:v1.23` from `3a993cc1` (v1.23, no patch). Each one fresh, one user, two persistent browser
+> profiles: A writes, B logs in separately and reads the account register. The server side is counted as rows
+> of `mutation_log` (payloads are encrypted). Same results on both images:
+>
+> | Scenario | `mutation_log` | Profile B |
+> |---|---|---|
+> | online add | +1 | sees it once |
+> | offline: 3 adds, page reload while offline, then online | 0 while offline (and after the reload), +3 once online | each of the 3 once |
+> | two tabs of profile A, 4 adds alternating | +4 | each once |
+> | offline add, Ctrl+Z, then online | 0 offline, +2 online | nothing |
+>
+> - After the offline reload the three adds are still in A's register: none lost.
+> - The undo does not stay local: on reconnect the add and its compensating delete both go out (+2), on the
+>   patched and on the unpatched image alike. The plan expected "nothing reaches the server"; the net effect is
+>   the same (B sees nothing), and U2 does not change it.
+> - One U2 run showed +13 instead of +3: earlier attempts of the script had aborted with offline adds still
+>   queued in profile A, and they went out too. On a fresh server the offline scenario ran twice with +3.
+> - Scripts: scratchpad `g3/` of the 28/11 session (`scenarios.mjs`, `lib.mjs`); not kept in a repo.
+
 ### Gate 4 — crash points on the headless bench
 
 The headless bench drives a real server and a real worker process with forced exits.
