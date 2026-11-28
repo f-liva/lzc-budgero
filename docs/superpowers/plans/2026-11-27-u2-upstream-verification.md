@@ -106,6 +106,16 @@ The headless bench drives a real server and a real worker process with forced ex
    Expected: every point ends with each mutation on the server exactly once and an empty outbox.
 2. Record the run (date, commit, pass count) in the PR text.
 
+> **Done 28/11/2026.** Fork `ac8b5bb8` (branch `feat/headless-client`, same `offline-queue.ts` as U2), server
+> `budgero/budgero:v1.22.1` in Docker: `HEADLESS_BENCH=1 … vitest run test/bench.m2.test.ts` → 28 passed,
+> 1 skipped (scenario 24, JWT), 1 todo (scenario 23), 181 s. Scenario 2 runs each of the five write points
+> (`after_ledger_intent`, `after_ledger_queued_before_rename`, `after_outbox_add_before_send`,
+> `after_send_before_ack`, `in_dequeuing_save`): the worker exits 137 at the point, restarts, the same key is
+> re-sent, and the server log grows by exactly the one mutation, state `acked`.
+> The first attempt stopped in `beforeAll` with `no public port '3001/tcp' published` (no test ran); a manual
+> `docker run -p 127.0.0.1:0:3001` published the port normally and the rerun passed. Not seen before: if it
+> recurs, `bench/docker-server.ts:47` needs a short retry on `docker port`.
+
 ### Gate 5 — production soak with writes
 
 1. From the 28/11 deploy (`headless-v1.22.1-9`) count 7 days of writes.
