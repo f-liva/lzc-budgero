@@ -68,6 +68,18 @@ Evidence for the PR: the failing test name and its assertion on `master`.
 3. Docker networking on the Windows host must work (the 27/11 ephemeral-port exhaustion broke it):
    check first with `docker run --rm node:22-alpine wget -q -T 10 -O /dev/null https://github.com`.
 
+> **Done 28/11/2026.** Branch `upstream/u2-queue-durability-v1.23` (local, U2 worktree): `0bc7e9f7` fix +
+> `b66d107a` test, rebased clean on `origin/master` `3a993cc1` (v1.23.0). Baseline = `3a993cc1` in a detached
+> worktree `~/Progetti/budgero-wt-baseline-v1.23`. Both run in `node:22` Docker with `CI=true`; results identical:
+> - install, `build:core`, `build:runtime`, `type-check:all`, the three lints, `i18n:check`, `i18n:sweep`: pass;
+> - `test:core` 1551 passed (13 skipped), also under `TZ=Pacific/Auckland`;
+> - runtime 414 passed on baseline, 423 on U2 (the 9 are U2's own tests);
+> - `test:app` 2656 passed, also under `TZ=America/New_York` and `TZ=Pacific/Auckland`;
+> - `test:tz`: the same 16 failures on both, all in `node-tests/goals-yearly.node.spec.ts` under
+>   `TZ=America/New_York` (pre-existing upstream; goes in the PR text, not fixed here);
+> - `build:app`: web and PWA build fine on both, then `go build` fails with `go: not found` (the container has
+>   no Go; upstream CI installs it with `setup-go`). U2 touches no Go code.
+
 ### Gate 3 — the web app with the patch
 
 The patch changes the app's own queue, so the app is tested, not only the headless.
