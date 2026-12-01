@@ -594,7 +594,8 @@ no tier.
 
 - **allowed:** `transactions.add` (with/without `splits`), `transactions.addTransfer`,
   `transactions.updateColumn` (columns `outflowconverted`, `inflowconverted`, `categoryid`,
-  `memo`, `date`, `payee`; not `cleared`), `transactions.delete`, `transactions.setCleared`
+  `memo`, `date`, `payee`, `accountid`; not `cleared`; `accountid` refused on a transfer leg and
+  onto an account a split line of the row transfers to), `transactions.delete`, `transactions.setCleared`
   (exactly one id), `transactions.saveSplits`; `monthlyBudgets.upsertAssignment`;
   `categories.create`, `categories.updateName`, `categoryGroups.create`,
   `categoryGroups.update`, `categories.moveToNewGroup`; `accounts.create`, `accounts.update`
@@ -850,7 +851,7 @@ Found by the task reviews and the bench while building M1 on fork branch `feat/h
 M2 amendments (26/11/2026), from the writes implementation (fork branch `feat/headless-client`):
 
 - §10 `/move` accepts optional `allowOverAssign`/`allowOverspend`. This mirrors the app's confirm dialog.
-- §12 bench: the scenario "2-op PATCH whose op 2 throws in prepare" is unreachable through validated ops (only `accountid` throws in prepare, and it is not an allowed column). It is covered by an engine unit test.
+- §12 bench: the scenario "2-op PATCH whose op 2 throws in prepare" is unreachable through validated ops (only `accountid` throws in prepare, on a move onto a split line's transfer account, and ownership pre-checks that case with 422 `accountId`). It is covered by an engine unit test.
 - §8.3: a ledger-answerable retry skips ownership and the services requirement. Shape validation always runs.
 - §8.3: a reordered record with intent ops never re-executes. Its intent ops become `skipped`, and the answer is 200 `reordered` + `partial`.
 - §12: the bench and the parity test live in `packages/headless/test`, not in the app's vitest.
