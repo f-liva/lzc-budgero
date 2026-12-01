@@ -25,16 +25,14 @@ Tooling:
 
 ## Checks
 
-I ran the web job's steps on this branch and on `master` (15d064b5) in `node:22`:
+I ran these checks on this branch and on `master` (d31cbd46):
 
 | | master | this branch |
 |---|---|---|
-| test:app | 387 files, 2666 tests | 359 files, 2459 tests |
+| test:app | 403 files, 2796 tests | 375 files, 2589 tests |
 | test:ops | n/a | 29 files, 209 tests (207 moved, 2 new) |
-| test:core, runtime test | 138/1552, 50/414 | same |
+| test:core, runtime test | 139/1631, 50/414 | same |
 | type-check:all, lints, i18n:check, i18n:sweep | pass | pass |
 | vite build | pass | pass |
-
-Two steps fail on both trees for the same reasons, unrelated to this change: `test:tz` stops at core on the `goals-yearly` cases under `America/New_York`, and `build:app` needs Go, which the `node:22` image lacks.
 
 Next PRs, following the plan I posted in #155: the runtime hooks a non-browser client needs (opt-in, defaults unchanged), then the headless package read-only with a Dockerfile and a self-host guide, then writes.
