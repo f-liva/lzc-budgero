@@ -87,8 +87,6 @@ integration that any self-hoster can run, then the PRs.
 
 - The read-path hooks from the fork, each optional and defaulting to today's behaviour: U1 external space
   key source, U3b remote-apply failure hooks, U3c restore hooks, the halt/receive-idle part of U3a.
-- The shared mutation pipeline (U6, `pipeline.ts`) moves into `@budgero/ops`; the app switches to it
-  (today's `app-runtime.ts` change).
 - Tests: the fork's `headless-hooks.*` and coordinator tests that exercise these hooks; app and runtime
   suites unchanged.
 - Docs: a short section in `packages/runtime` (or its README) listing the hooks and their defaults.
@@ -118,6 +116,8 @@ integration that any self-hoster can run, then the PRs.
 
 ### PR 4 — writes
 
+- The shared mutation pipeline (U6, `pipeline.ts`) moves into `@budgero/ops` and the app switches to it
+  (corrected 01/12/2026: only the write engine uses it, not remote apply).
 - Write routes, outbox, ledger, send window, op policy tiers, Push API queue drain, `readOnly` /
   `allowDestructive` config, U3a upload gate and ack/nack hooks; `push-identity.ts` moves into `@budgero/ops`.
 - Docs: write section in `api.md`, "Enabling writes" and "Draining the Push API queue" in the guide.
