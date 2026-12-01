@@ -19,7 +19,7 @@ The web job's steps in `node:22`, this branch against #167:
 | | #167 | this branch |
 |---|---|---|
 | runtime test | 50 files, 414 tests | 54 files, 440 tests |
-| test:core, test:ops, test:app | 1552, 209, 2459 | same |
+| test:core, test:ops, test:app | 1631, 209, 2589 | same |
 | type-check:all, lints, i18n:check, i18n:sweep | pass | pass |
 
 The existing runtime tests run unmodified, including `sync-transport.test.ts` and `sync-transport.auth-backoff.test.ts`, which cover the v1.23 changes in the same files. The only exception is `space-catalog-service.test.ts`, where the offline case now also checks the error class. `test:tz` and `build:app` fail on both trees for the same reasons as in #167. I ran both trees at once, and two tests hit the 5 s timeout under that load: one in core on both trees, one UI test in the app on this one. Both pass when run alone, and this branch touches neither package.
