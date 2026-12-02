@@ -1,6 +1,6 @@
 feat(runtime): opt-in hooks for non-browser clients
 
-Part 2 of the headless client in #155, on top of #167: what a client without a UI needs in `@budgero/runtime` to join a space and read it. Every new field on `RuntimeCoordinatorDeps` is optional and the web app passes none of them. No file outside `packages/runtime` changes.
+Part 2 of the headless client in #155, after #167: what a client without a UI needs in `@budgero/runtime` to join a space and read it. Every new field on `RuntimeCoordinatorDeps` is optional and the web app passes none of them. No file outside `packages/runtime` changes.
 
 ## What it adds
 
@@ -14,11 +14,12 @@ The runtime README gets a "Hooks for non-browser clients" section, one line per 
 
 ## Checks
 
-The web job's steps in `node:22`, this branch against #167:
+The web job's steps in `node:22`, this branch against #167 (base before the rebase); after rebasing on `master` (403823fc) the runtime suite still differs by the same 26 tests:
 
-| | #167 | this branch |
+| | base | this branch |
 |---|---|---|
 | runtime test | 50 files, 414 tests | 54 files, 440 tests |
+| runtime test, rebased on 403823fc | 50 files, 416 tests | 54 files, 442 tests |
 | test:core, test:ops, test:app | 1631, 209, 2589 | same |
 | type-check:all, lints, i18n:check, i18n:sweep | pass | pass |
 
