@@ -1,6 +1,6 @@
 feat(headless): read-only Node client for a self-hosted space
 
-Part 3 of the headless client in #155, after #167 and on top of #172: a new `packages/headless`, a Node process that joins one space the way a browser does and serves it over a local read-only REST API. It downloads the encrypted snapshot, decrypts it with the space key, follows live changes over the sync WebSocket and keeps the database in memory. The server still sees only ciphertext; the key stays on the host that runs the client.
+Part 3 of the headless client in #155, after #167 and #172: a new `packages/headless`, a Node process that joins one space the way a browser does and serves it over a local read-only REST API. It downloads the encrypted snapshot, decrypts it with the space key, follows live changes over the sync WebSocket and keeps the database in memory. The server still sees only ciphertext; the key stays on the host that runs the client.
 
 ## What it adds
 
@@ -18,12 +18,13 @@ It never writes. There are no write routes, no outbox and no upload: every `POST
 
 ## Checks
 
-The web job's steps in `node:22`, this branch against #172:
+The web job's steps in `node:22`, this branch against #172's branch. After rebasing on `master` (2ce73f06) I re-ran the test suites on both trees:
 
-| | #172 | this branch |
+| | base | this branch |
 |---|---|---|
 | test:headless | n/a | 25 files, 345 tests (2 bench files, 30 tests skipped without `HEADLESS_BENCH=1`) |
 | runtime test, test:ops, test:app, test:core | 54/440, 29/209, 375/2589, 139/1631 | same (one core flake, see below) |
+| the same, rebased on 2ce73f06 | 54/442, 29/209, 376/2598, 139/1632 | same |
 | type-check:all, lints (incl. lint:headless), i18n:check, i18n:sweep | pass | pass |
 | scripts/ci/changes.test.mjs | 32 tests | 33 tests |
 
