@@ -93,3 +93,6 @@ Final: minor (deferred): guide :281 says exit-1 reason appears in next last_exit
 Final: minor (deferred): guide :93 "on a bind mount" ⇒ "a bind mount not writable by uid 1001".
 Final: minor (deferred): startup.ts:313 clearExitInfo before lock, no try — stale exit-info in now-unwritable dir still exits uncaught.
 Final: residual fixed 1ae9e91d (read -rs + unset), controller diff-checked; leak grep empty; tree clean. PR body: 334 tests.
+Minors wave (02/12/2026, on Federico's request): 15 deferred minors fixed (7fe2cf09, 7ce9714c, d05fe915), HEAD d05fe915; headless 345 pass/30 skipped. Review: 15/15 ADDRESSED, 0 Critical/Important.
+Minors wave: Ruling: left out by design — concurrent retry (exit idempotent), extra init stdin lines, root-skipped test (container check covers 1001), USER 1001 numeric, docker/core flakes (env, untouched package), piped-init files deleted on init failure (secrets re-entered with read -rs) — cost: none user-visible.
+Minors wave: minor (open): m1 config:locked worker writes its own exit-info into shared dir (pre-existing); m2 two inits racing same temp name (both pid 1) can delete each other's temp, fails safe exit 2; m3 inline --flag=--value rejected (no documented value affected); m4 clearExitInfo failure after the lock exits uncaught (edge).

@@ -22,7 +22,7 @@ The web job's steps in `node:22`, this branch against #<PR 2>:
 
 | | #<PR 2> | this branch |
 |---|---|---|
-| test:headless | n/a | 25 files, 334 tests (2 bench files, 30 tests skipped without `HEADLESS_BENCH=1`) |
+| test:headless | n/a | 25 files, 345 tests (2 bench files, 30 tests skipped without `HEADLESS_BENCH=1`) |
 | runtime test, test:ops, test:app, test:core | 54/440, 29/209, 375/2589, 139/1631 | same (one core flake, see below) |
 | type-check:all, lints (incl. lint:headless), i18n:check, i18n:sweep | pass | pass |
 | scripts/ci/changes.test.mjs | 32 tests | 33 tests |
