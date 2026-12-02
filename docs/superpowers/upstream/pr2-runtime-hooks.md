@@ -14,7 +14,7 @@ The runtime README gets a "Hooks for non-browser clients" section, one line per 
 
 ## Checks
 
-The web job's steps in `node:22`, this branch against #167 (base before the rebase); after rebasing on `master` (403823fc) the runtime suite still differs by the same 26 tests:
+The web job's steps in `node:22`, run against #167's branch. After rebasing on `master` (403823fc) I re-ran the runtime suite:
 
 | | base | this branch |
 |---|---|---|
