@@ -56,3 +56,5 @@ Final: review ready-after-fixes; no Critical/Important. Fix wave list: final-fin
 Final: fix wave aa1fb191, 0d86f63c; squash 3d02ea32→5d7a4901 (tree of 5c1230d1 == 831fe98e). test:headless 878+62skip, runtime 472, checks green, leak grep empty.
 Final: re-review Approved (8/8). Final: minor (deferred): runtime README:59-61 "still drops it afterwards" reads contradictory next to the throw sentence; quarantine.ts files keep 0o666 (pre-existing, may hold decrypted args) — follow-up.
 Final: deferred minors kept (triaged "can stay" by final reviewer): T1 M1-M3, T2 M1-M3, T3 M1/M2/M4, T4 M2/M3/M5, T5 M1-M5, T6 pushq_ keys doc, M2 settle-recheck, push-drain check/execute not atomic (heals with one 75).
+
+Opened 07/12/2026 as tombadilo-bombadilo/budgero#187 (head 0d86f63c on f-liva-fork/feat/headless-writes, base master b3dd3403).
