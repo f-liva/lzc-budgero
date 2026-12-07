@@ -160,3 +160,14 @@ Only after Gates 1–5, and with Federico's go:
 - The headless package itself (a later PR, after U2, per the maintainer's answer on #155).
 - Moving the NAS to upstream v1.23: the headless must be rebased and rebuilt for the same server version
   (it halts on `version_mismatch` otherwise); a separate task when v1.23 is deployed.
+
+## Gate 5 result (07/12/2026)
+
+PASSED by Federico's decision, with one criterion short. From 28/11 to 07/12:
+- `observe.sh --nas --since 2026-11-28T00:00:00Z`: 4/4 (no odd exit codes, no halts, no open quarantine, 0 rebuilds per 24 h).
+- `/v1/status`: `live`, `outbox_divergent: false`, `last_nack: null`, `quarantined: []`, `outbox_size: 0`; `outbox.json` empty.
+- Writes every day through the queue: Ambrogio (`amb-` keys) 1–14 per day from 28/11 to 06/12, plus ~950 import writes 30/11–02/12.
+- Android writes (32-hex keys): 11, on 4 of 9 days (28/11, 30/11, 01/12, 02/12). The "one Android write per day" criterion is not met; accepted because Ambrogio's writes go through the same queue.
+- Not checked: the phone's own pending list (needs adb), and the web app showing the 11 Android writes (server side: all acked, empty outbox, no nack).
+
+Rebase for Gate 6 (07/12/2026): branch `feat/offline-queue-durability` in `~/Progetti/budgero-wt-upstream-u2`, 2 commits on master 12c88c5b (`d2626d42`, `1c444c83`); old branch kept as `backup/u2-pre-rebase`. Conflicts only additive (the #172 hooks next to `queueStorage` in the three coordinator files). Runtime 54/458 on master → 56/467; without the fix in `offline-queue.ts` 8 of the new tests fail. type-check:all and lint:runtime pass.
