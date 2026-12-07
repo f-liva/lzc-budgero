@@ -175,3 +175,5 @@ Rebase for Gate 6 (07/12/2026): branch `feat/offline-queue-durability` in `~/Pro
 ## Gate 6 (07/12/2026)
 
 Pushed `feat/offline-queue-durability` (head `1c444c83`) to `f-liva-fork`; PR opened as tombadilo-bombadilo/budgero#186 against master `12c88c5b`. Body: `docs/superpowers/upstream/pr-u2-offline-queue.md`.
+
+Merged 07/12/2026 11:43 UTC by the maintainer, merge commit `b3dd3403`. Not in a release yet (latest v1.24.3). Next: PR 4 (headless writes) rebuilt on master.
