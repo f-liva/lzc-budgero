@@ -171,3 +171,7 @@ PASSED by Federico's decision, with one criterion short. From 28/11 to 07/12:
 - Not checked: the phone's own pending list (needs adb), and the web app showing the 11 Android writes (server side: all acked, empty outbox, no nack).
 
 Rebase for Gate 6 (07/12/2026): branch `feat/offline-queue-durability` in `~/Progetti/budgero-wt-upstream-u2`, 2 commits on master 12c88c5b (`d2626d42`, `1c444c83`); old branch kept as `backup/u2-pre-rebase`. Conflicts only additive (the #172 hooks next to `queueStorage` in the three coordinator files). Runtime 54/458 on master → 56/467; without the fix in `offline-queue.ts` 8 of the new tests fail. type-check:all and lint:runtime pass.
+
+## Gate 6 (07/12/2026)
+
+Pushed `feat/offline-queue-durability` (head `1c444c83`) to `f-liva-fork`; PR opened as tombadilo-bombadilo/budgero#186 against master `12c88c5b`. Body: `docs/superpowers/upstream/pr-u2-offline-queue.md`.
