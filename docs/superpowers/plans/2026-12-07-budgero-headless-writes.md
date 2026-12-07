@@ -45,7 +45,7 @@
 
 **Interfaces — Produces** (`RuntimeCoordinatorDeps`, as in the fork):
 - `allowUpload?(): boolean` — `false` makes `DatabaseSync` skip the snapshot upload (log `Upload skipped: gated by allowUpload`).
-- `onMutationAck?(id: string, version: number): Promise<void> | void` — called after `offlineQueue.ackMutation(id)`, never instead of it.
+- `onMutationAck?(id: string, version: number): Promise<void> | void` — awaited before `offlineQueue.ackMutation(id)` (fork order: the headless records the ack version that `onDequeued` reads), never instead of it.
 - `onMutationNacked?(id: string, code: string): void` — called from the `mutation_nack` path with the server code.
 - `receiveIdle: boolean` in the coordinator diagnostics, from `SyncTransport.receiveIdle`.
 
