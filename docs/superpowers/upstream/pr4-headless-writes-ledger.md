@@ -58,3 +58,4 @@ Final: re-review Approved (8/8). Final: minor (deferred): runtime README:59-61 "
 Final: deferred minors kept (triaged "can stay" by final reviewer): T1 M1-M3, T2 M1-M3, T3 M1/M2/M4, T4 M2/M3/M5, T5 M1-M5, T6 pushq_ keys doc, M2 settle-recheck, push-drain check/execute not atomic (heals with one 75).
 
 Opened 07/12/2026 as tombadilo-bombadilo/budgero#187 (head 0d86f63c on f-liva-fork/feat/headless-writes, base master b3dd3403).
+Merged 07/12/2026 20:50:27 UTC by the maintainer (merge commit 71c6f25f), CI green on head 0d86f63c. Maintainer will add a headless docker image to the upstream release workflow.
